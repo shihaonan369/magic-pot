@@ -91,21 +91,69 @@ const MapScene = (() => {
 
     layer.addEventListener("click", e => {
       const chestEl = e.target.closest(".chest");
-      if (chestEl) {
-        openChest(chestEl);
-        return;
-      }
+      if (chestEl) openChest(chestEl);
+    });
+
+    layer.addEventListener("pointerdown", e => {
       const monEl = e.target.closest(".map-mon");
       if (!monEl) return;
       const idx = +monEl.dataset.i;
       const p = st().placed[idx];
       const m = MONSTER_MAP[p.id];
-      st().placed.splice(idx, 1);
-      api().save();
-      renderEntities();
-      renderTray();
-      Sfx.remove();
-      api().toast(m.name + " 回到巨兽栏。");
+      let moved = false;
+      const sx = e.clientX, sy = e.clientY;
+      const pid = e.pointerId;
+      try { monEl.setPointerCapture(pid); } catch (err) { /* ignore */ }
+
+      const pct = (x, y) => {
+        const r = area().getBoundingClientRect();
+        return {
+          x: Math.min(94, Math.max(6, (x - r.left) / r.width * 100)),
+          y: Math.min(88, Math.max(30, (y - r.top) / r.height * 100))
+        };
+      };
+      const inTrayRect = (x, y) => {
+        const r = $("#map-tray").getBoundingClientRect();
+        return x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10;
+      };
+      const takeBack = () => {
+        st().placed.splice(idx, 1);
+        api().save();
+        renderEntities();
+        renderTray();
+        Sfx.remove();
+        api().toast(m.name + " 回到巨兽栏。");
+      };
+
+      const onMove = ev => {
+        if (ev.pointerId !== pid) return;
+        if (!moved) {
+          if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
+          moved = true;
+          monEl.classList.add("dragging");
+        }
+        const np = pct(ev.clientX, ev.clientY);
+        monEl.style.left = np.x + "%";
+        monEl.style.top = np.y + "%";
+        p.x = +np.x.toFixed(1);
+        p.y = +np.y.toFixed(1);
+      };
+      const onUp = ev => {
+        if (ev.pointerId !== pid) return;
+        monEl.removeEventListener("pointermove", onMove);
+        monEl.removeEventListener("pointerup", onUp);
+        monEl.removeEventListener("pointercancel", onUp);
+        monEl.classList.remove("dragging");
+        if (!moved || (ev.type !== "pointercancel" && inTrayRect(ev.clientX, ev.clientY))) {
+          takeBack();
+          return;
+        }
+        api().save();
+        Sfx.place();
+      };
+      monEl.addEventListener("pointermove", onMove);
+      monEl.addEventListener("pointerup", onUp);
+      monEl.addEventListener("pointercancel", onUp);
     });
   }
 

@@ -626,7 +626,8 @@ button {
   position: absolute;
   width: 84px;
   transform: translate(-50%, -75%);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
   animation: floaty 3s ease-in-out infinite;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
 }
@@ -771,4 +772,11 @@ button {
   #page-map { padding: 6px 10px 10px; }
   #page-codex { padding: 8px 12px 20px; }
   .nav-btn { font-size: 20px; }
+}
+.map-mon.dragging {
+  cursor: grabbing;
+  z-index: 10;
+  animation: none;
+  transform: translate(-50%, -75%) scale(1.1);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) brightness(1.1);
 }
