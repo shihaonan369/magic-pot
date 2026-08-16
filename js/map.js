@@ -68,92 +68,28 @@ const MapScene = (() => {
     layer.innerHTML = html;
   }
 
-  function pctFromEvent(e) {
-    const r = area().getBoundingClientRect();
-    return {
-      x: Math.min(94, Math.max(6, (e.clientX - r.left) / r.width * 100)),
-      y: Math.min(92, Math.max(20, (e.clientY - r.top) / r.height * 100))
-    };
-  }
-
-  function inArea(x, y) {
-    const r = area().getBoundingClientRect();
-    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-  }
-
-  function inTray(x, y) {
-    const r = $("#map-tray").getBoundingClientRect();
-    return x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10;
-  }
-
-  function makeGhost(html, w) {
-    const g = document.createElement("div");
-    g.className = "drag-ghost";
-    g.style.width = w + "px";
-    g.style.height = w + "px";
-    g.innerHTML = html;
-    document.body.appendChild(g);
-    document.body.classList.add("dragging");
-    return g;
-  }
-
-  function moveGhost(g, e) {
-    g.style.left = e.clientX + "px";
-    g.style.top = e.clientY + "px";
-  }
-
-  function killGhost(g) {
-    if (g) g.remove();
-    document.body.classList.remove("dragging");
-    area().classList.remove("droppable");
-  }
-
   function bindTray() {
-    $("#map-tray").addEventListener("pointerdown", e => {
+    $("#map-tray").addEventListener("click", e => {
       const item = e.target.closest(".tray-item");
       if (!item || !item.dataset.id || +item.dataset.avail <= 0) return;
       const m = MONSTER_MAP[item.dataset.id];
-      let ghost = null, moved = false, pid = null;
-      const sx = e.clientX, sy = e.clientY;
-      pid = e.pointerId;
-      try { item.setPointerCapture(pid); } catch (err) { /* ignore */ }
-
-      const onMove = ev => {
-        if (ev.pointerId !== pid) return;
-        if (!moved) {
-          if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
-          moved = true;
-          ghost = makeGhost(m.svg(), 70);
-        }
-        moveGhost(ghost, ev);
-        area().classList.toggle("droppable", inArea(ev.clientX, ev.clientY));
-      };
-      const onUp = ev => {
-        if (ev.pointerId !== pid) return;
-        item.removeEventListener("pointermove", onMove);
-        item.removeEventListener("pointerup", onUp);
-        item.removeEventListener("pointercancel", onUp);
-        killGhost(ghost);
-        if (moved && ev.type !== "pointercancel" && inArea(ev.clientX, ev.clientY)) {
-          const p = pctFromEvent(ev);
-          st().placed.push({ id: m.id, x: +p.x.toFixed(1), y: +p.y.toFixed(1) });
-          api().save();
-          renderEntities();
-          renderTray();
-          Sfx.place();
-          api().toast(m.name + " 在史前大陆安家了！");
-        }
-      };
-      item.addEventListener("pointermove", onMove);
-      item.addEventListener("pointerup", onUp);
-      item.addEventListener("pointercancel", onUp);
+      st().placed.push({
+        id: m.id,
+        x: +(15 + Math.random() * 70).toFixed(1),
+        y: +(40 + Math.random() * 45).toFixed(1)
+      });
+      api().save();
+      renderEntities();
+      renderTray();
+      Sfx.place();
+      api().toast(m.name + " 在史前大陆安家了！");
     });
   }
 
   function bindEntities() {
     const layer = $("#map-entities");
 
-    layer.addEventListener("pointerdown", e => {
+    layer.addEventListener("click", e => {
       const chestEl = e.target.closest(".chest");
       if (chestEl) {
         openChest(chestEl);
@@ -164,49 +100,12 @@ const MapScene = (() => {
       const idx = +monEl.dataset.i;
       const p = st().placed[idx];
       const m = MONSTER_MAP[p.id];
-      let ghost = null, moved = false;
-      const sx = e.clientX, sy = e.clientY;
-      const pid = e.pointerId;
-      try { monEl.setPointerCapture(pid); } catch (err) { /* ignore */ }
-
-      const onMove = ev => {
-        if (ev.pointerId !== pid) return;
-        if (!moved) {
-          if (Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
-          moved = true;
-          monEl.classList.add("dragging-src");
-          ghost = makeGhost(m.svg(), 70);
-        }
-        moveGhost(ghost, ev);
-        area().classList.toggle("droppable", inArea(ev.clientX, ev.clientY) && !inTray(ev.clientX, ev.clientY));
-      };
-      const onUp = ev => {
-        if (ev.pointerId !== pid) return;
-        monEl.removeEventListener("pointermove", onMove);
-        monEl.removeEventListener("pointerup", onUp);
-        monEl.removeEventListener("pointercancel", onUp);
-        monEl.classList.remove("dragging-src");
-        killGhost(ghost);
-        if (!moved || ev.type === "pointercancel") return;
-        if (inTray(ev.clientX, ev.clientY)) {
-          st().placed.splice(idx, 1);
-          api().save();
-          renderEntities();
-          renderTray();
-          Sfx.remove();
-          api().toast(m.name + " 回到巨兽栏。");
-        } else if (inArea(ev.clientX, ev.clientY)) {
-          const np = pctFromEvent(ev);
-          p.x = +np.x.toFixed(1);
-          p.y = +np.y.toFixed(1);
-          api().save();
-          renderEntities();
-          Sfx.place();
-        }
-      };
-      monEl.addEventListener("pointermove", onMove);
-      monEl.addEventListener("pointerup", onUp);
-      monEl.addEventListener("pointercancel", onUp);
+      st().placed.splice(idx, 1);
+      api().save();
+      renderEntities();
+      renderTray();
+      Sfx.remove();
+      api().toast(m.name + " 回到巨兽栏。");
     });
   }
 
@@ -272,9 +171,6 @@ const MapScene = (() => {
     clearTimeout(chestTimer);
     chests = [];
     $("#map-entities").innerHTML = "";
-    document.querySelectorAll(".drag-ghost").forEach(g => g.remove());
-    document.body.classList.remove("dragging");
-    area().classList.remove("droppable");
     api().save();
   }
 

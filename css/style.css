@@ -288,17 +288,6 @@ button {
 .w-spark2 { animation-delay: 0.4s; }
 .w-spark3 { animation-delay: 0.8s; }
 
-.drag-ghost {
-  position: fixed;
-  z-index: 200;
-  width: 52px;
-  height: 52px;
-  transform: translate(-50%, -70%);
-  pointer-events: none;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5));
-}
-.drag-ghost svg { width: 100%; height: 100%; }
-body.dragging { user-select: none; -webkit-user-select: none; }
 
 .pot-wrap { touch-action: none; }
 .mat-card { cursor: pointer; user-select: none; -webkit-user-select: none; }
@@ -637,13 +626,10 @@ body.dragging { user-select: none; -webkit-user-select: none; }
   position: absolute;
   width: 84px;
   transform: translate(-50%, -75%);
-  cursor: grab;
-  touch-action: none;
+  cursor: pointer;
   animation: floaty 3s ease-in-out infinite;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
 }
-.map-mon:active { cursor: grabbing; }
-.map-mon.dragging-src { opacity: 0.35; }
 
 .chest {
   position: absolute;
@@ -690,8 +676,7 @@ body.dragging { user-select: none; -webkit-user-select: none; }
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 6px 4px;
-  cursor: grab;
-  touch-action: none;
+  cursor: pointer;
   user-select: none;
   transition: transform 0.15s, border-color 0.2s;
 }
@@ -715,19 +700,7 @@ body.dragging { user-select: none; -webkit-user-select: none; }
   display: inline-block;
   margin-top: 2px;
 }
-.map-drop-hint {
-  position: absolute;
-  inset: 0;
-  border: 3px dashed rgba(105, 219, 124, 0.7);
-  border-radius: 16px;
-  background: rgba(105, 219, 124, 0.07);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s;
-  z-index: 5;
-}
-.map-area.droppable .map-drop-hint { opacity: 1; }
-
+.map-area.droppable 
 /* ---------- 手机游戏式页面框架 ---------- */
 #pages {
   flex: 1;

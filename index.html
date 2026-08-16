@@ -92,7 +92,7 @@
         </div>
 
         <div class="controls">
-          <div class="stir-hint" id="stir-hint">把材料拖进锅里吧</div>
+          <div class="stir-hint" id="stir-hint">点击材料放入锅里吧</div>
           <button id="btn-clear" class="ghost-btn">🧹 清空</button>
         </div>
 
@@ -107,7 +107,7 @@
   </section>
 
   <section class="page" id="page-map" hidden>
-    <p class="map-tip">点击宝箱获得材料（每 10 秒出现一个）· 巨兽可拖动换位，拖回下方栏收回</p>
+    <p class="map-tip">点击宝箱获得材料（每 10 秒出现一个）· 点击巨兽栏放养 · 点击地图上的巨兽收回</p>
     <div class="map-area" id="map-area">
       <svg class="map-terrain" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
@@ -144,10 +144,9 @@
         <path d="M180 400 q4 -10 8 0 M300 412 q4 -10 8 0 M660 404 q4 -10 8 0" stroke="#2f7a3f" stroke-width="3" fill="none" stroke-linecap="round"/>
       </svg>
       <div id="map-entities"></div>
-      <div class="map-drop-hint" aria-hidden="true"></div>
     </div>
     <footer class="map-tray">
-      <div class="tray-label">🧬 巨兽栏（拖到地图放养）</div>
+      <div class="tray-label">🧬 巨兽栏（点击放养到大陆）</div>
       <div id="map-tray" class="tray-items"></div>
     </footer>
   </section>
