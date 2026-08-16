@@ -107,43 +107,137 @@
   </section>
 
   <section class="page" id="page-map" hidden>
-    <p class="map-tip">点击宝箱获得材料（每 10 秒出现一个）· 点击巨兽栏放养 · 拖动巨兽换位 · 点击或拖到底栏收回</p>
+    <p class="map-tip">拖动地图移动视野 · 点击宝箱获得材料 · 点击巨兽栏放养 · 拖动巨兽换位 / 点击收回</p>
     <div class="map-area" id="map-area">
-      <svg class="map-terrain" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="mp-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#241b4e"/><stop offset="0.55" stop-color="#5b3a7e"/><stop offset="1" stop-color="#c2666b"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="450" fill="url(#mp-sky)"/>
-        <circle cx="150" cy="130" r="34" fill="#ffd8a8" opacity="0.9"/>
-        <circle cx="150" cy="130" r="46" fill="#ffd8a8" opacity="0.2"/>
-        <path d="M0 260 L90 170 L180 260 L260 190 L340 260 Z" fill="#3a2d5c"/>
-        <path d="M420 262 L540 118 L660 262 Z" fill="#4a3728"/>
-        <path d="M516 148 L540 118 L566 150 L550 158 L538 152 Z" fill="#e8590c"/>
-        <circle cx="540" cy="96" r="14" fill="#868e96" opacity="0.35"/>
-        <circle cx="560" cy="80" r="10" fill="#868e96" opacity="0.25"/>
-        <path d="M0 270 C120 250 220 290 340 272 C470 252 600 296 800 268 L800 300 L0 300 Z" fill="#2f5d3a"/>
-        <ellipse cx="230" cy="330" rx="140" ry="42" fill="#3aa6f5"/>
-        <ellipse cx="230" cy="322" rx="100" ry="24" fill="#74c0fc" opacity="0.6"/>
-        <path d="M0 330 C140 310 260 356 420 334 C580 312 700 352 800 332 L800 450 L0 450 Z" fill="#3e8e5a"/>
-        <path d="M0 360 C160 344 300 384 480 364 C640 346 730 378 800 362 L800 450 L0 450 Z" fill="#357c4e"/>
-        <g>
-          <path d="M92 330 C92 300 90 285 88 270" stroke="#2f7a3f" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M88 276 Q74 272 68 260 Q80 260 88 268 Z" fill="#55b06a"/>
-          <path d="M88 284 Q102 280 108 268 Q96 268 88 276 Z" fill="#55b06a"/>
-          <path d="M88 294 Q76 290 70 280 Q82 280 88 288 Z" fill="#6cc27a"/>
-        </g>
-        <g>
-          <path d="M640 340 C640 314 638 300 636 288" stroke="#2f7a3f" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M636 292 Q622 288 618 278 Q630 278 636 284 Z" fill="#55b06a"/>
-          <path d="M636 300 Q650 296 654 286 Q642 286 636 292 Z" fill="#6cc27a"/>
-        </g>
-        <ellipse cx="480" cy="392" rx="18" ry="8" fill="#8d99ae" opacity="0.7"/>
-        <ellipse cx="520" cy="400" rx="12" ry="6" fill="#8d99ae" opacity="0.6"/>
-        <path d="M180 400 q4 -10 8 0 M300 412 q4 -10 8 0 M660 404 q4 -10 8 0" stroke="#2f7a3f" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <div id="map-entities"></div>
+      <div class="map-world" id="map-world">
+        <svg class="map-terrain" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="mp-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#191238"/><stop offset="0.45" stop-color="#5b3a7e"/>
+              <stop offset="0.72" stop-color="#a35d7d"/><stop offset="1" stop-color="#e0996e"/>
+            </linearGradient>
+            <radialGradient id="mp-sun" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#fff3bf"/><stop offset="0.45" stop-color="#ffd8a8" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#ffb07c" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mp-water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#74c0fc"/><stop offset="1" stop-color="#1c6ea8"/>
+            </linearGradient>
+            <linearGradient id="mp-lava" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#e8590c"/>
+            </linearGradient>
+            <linearGradient id="mp-crystal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d0ebff"/><stop offset="1" stop-color="#4dabf7"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="1600" height="900" fill="url(#mp-sky)"/>
+          <g fill="#ffffff">
+            <circle cx="120" cy="70" r="2" opacity="0.8"/><circle cx="300" cy="50" r="1.6" opacity="0.6"/>
+            <circle cx="520" cy="90" r="1.8" opacity="0.7"/><circle cx="760" cy="45" r="1.5" opacity="0.5"/>
+            <circle cx="1060" cy="80" r="2" opacity="0.7"/><circle cx="1440" cy="55" r="1.7" opacity="0.6"/>
+            <circle cx="1560" cy="120" r="1.5" opacity="0.5"/>
+          </g>
+          <circle cx="1240" cy="280" r="110" fill="url(#mp-sun)"/>
+          <circle cx="1240" cy="280" r="36" fill="#ffe9c4"/>
+          <g fill="#c9a6d9" opacity="0.35">
+            <ellipse cx="300" cy="170" rx="95" ry="15"/>
+            <ellipse cx="385" cy="150" rx="60" ry="11"/>
+            <ellipse cx="900" cy="110" rx="115" ry="13"/>
+            <ellipse cx="700" cy="205" rx="70" ry="9" opacity="0.6"/>
+            <ellipse cx="1500" cy="150" rx="80" ry="12" opacity="0.5"/>
+          </g>
+          <g fill="#2a1d4e" opacity="0.85">
+            <path d="M520 210 q22 -16 48 -9 q-18 5 -24 13 q15 2 26 11 q-26 -2 -50 -15 Z"/>
+            <path d="M1380 170 q18 -11 38 -7 q-14 4 -19 10 q12 2 20 9 q-20 -2 -39 -12 Z" opacity="0.7"/>
+          </g>
+
+          <path d="M0 470 L130 350 L250 455 L400 305 L540 460 L690 385 L850 470 L990 335 L1130 462 L1240 380 L1600 470 L1600 560 L0 560 Z" fill="#3a2d5c"/>
+          <path d="M400 305 L428 340 L400 368 L374 340 Z" fill="#b8b5d6" opacity="0.55"/>
+          <path d="M990 335 L1014 366 L990 392 L968 366 Z" fill="#b8b5d6" opacity="0.45"/>
+
+          <path d="M1180 540 L1330 260 L1480 540 Z" fill="#4a3728"/>
+          <path d="M1296 262 L1330 260 L1364 262 L1352 286 L1330 296 L1308 284 Z" fill="#2e2118"/>
+          <ellipse cx="1330" cy="260" rx="30" ry="9" fill="#ff922b"/>
+          <ellipse cx="1330" cy="258" rx="16" ry="5" fill="#ffd43b"/>
+          <path d="M1330 266 C1320 306 1336 336 1324 376 C1316 406 1330 436 1320 466 L1348 466 C1338 436 1352 406 1344 376 C1332 336 1348 306 1338 266 Z" fill="url(#mp-lava)" opacity="0.9"/>
+          <path d="M1326 300 L1334 316 M1322 350 L1330 366 M1324 410 L1332 426" stroke="#ffd43b" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+          <g fill="#868e96" opacity="0.35">
+            <circle cx="1330" cy="225" r="16"/><circle cx="1355" cy="200" r="12"/><circle cx="1310" cy="192" r="10"/>
+          </g>
+
+          <path d="M0 560 L170 455 L330 560 L520 470 L730 565 L930 470 L1120 565 L1310 480 L1490 565 L1600 505 L1600 640 L0 640 Z" fill="#2f5d3a"/>
+
+          <path d="M935 480 q-10 60 -3 118 q5 40 0 66 l42 0 q-6 -34 -1 -70 q7 -58 -6 -114 Z" fill="#bee3ff" opacity="0.85"/>
+          <path d="M946 500 q-4 40 -1 80 M962 496 q-2 44 2 86" stroke="#ffffff" stroke-width="4" opacity="0.6" stroke-linecap="round"/>
+          <ellipse cx="956" cy="668" rx="40" ry="10" fill="#74c0fc" opacity="0.6"/>
+          <ellipse cx="956" cy="664" rx="30" ry="7" fill="#ffffff" opacity="0.35"/>
+
+          <ellipse cx="430" cy="710" rx="310" ry="82" fill="url(#mp-water)"/>
+          <ellipse cx="390" cy="692" rx="210" ry="46" fill="#a5d8ff" opacity="0.3"/>
+          <g stroke="#d0ebff" stroke-width="5" opacity="0.4" stroke-linecap="round">
+            <path d="M350 706 h150"/><path d="M290 728 h100"/><path d="M470 724 h130"/>
+          </g>
+
+          <path d="M0 620 C210 590 420 660 650 630 C910 598 1140 668 1410 632 C1510 620 1560 626 1600 622 L1600 900 L0 900 Z" fill="#3e8e5a"/>
+          <path d="M0 720 C250 692 440 752 720 722 C1000 692 1230 762 1600 722 L1600 900 L0 900 Z" fill="#357c4e"/>
+          <path d="M0 810 C300 790 620 838 920 812 C1220 788 1420 832 1600 812 L1600 900 L0 900 Z" fill="#2c6a41"/>
+
+          <g stroke="#e9ecef" stroke-width="13" fill="none" stroke-linecap="round" opacity="0.8">
+            <path d="M770 812 q46 -74 92 -74 q46 0 92 74"/>
+            <path d="M782 812 q38 -54 80 -56 q40 -2 86 56"/>
+            <path d="M796 812 q30 -36 76 -38 q44 -2 88 38"/>
+          </g>
+          <path d="M940 792 q28 -40 66 -32 q30 8 34 32 q4 24 -18 34 q-38 16 -72 2 q-16 -6 -10 -36 Z" fill="#e9ecef"/>
+          <circle cx="992" cy="786" r="7" fill="#170f2b"/>
+
+          <g>
+            <rect x="1408" y="700" width="18" height="56" rx="8" fill="#f4e3c1" stroke="#c9a86d" stroke-width="3"/>
+            <path d="M1372 706 C1376 660 1417 644 1444 654 C1470 664 1478 692 1470 708 C1438 718 1400 718 1372 706 Z" fill="#e8590c" stroke="#a34306" stroke-width="3"/>
+            <circle cx="1405" cy="678" r="6" fill="#ffe8cc" opacity="0.9"/>
+            <circle cx="1438" cy="694" r="4.5" fill="#ffe8cc" opacity="0.9"/>
+            <rect x="1470" y="726" width="13" height="38" rx="6" fill="#f4e3c1" stroke="#c9a86d" stroke-width="2.5"/>
+            <path d="M1448 730 C1452 700 1480 690 1498 697 C1516 704 1520 722 1514 732 C1492 740 1468 740 1448 730 Z" fill="#d9480f" stroke="#a34306" stroke-width="2.5"/>
+          </g>
+
+          <g fill="#7a8699" stroke="#5c6779" stroke-width="3">
+            <path d="M540 760 l6 -84 l26 -10 l14 78 Z"/>
+            <path d="M596 758 l-4 -60 l22 -8 l14 62 Z"/>
+          </g>
+          <path d="M566 700 l10 -8 M600 720 l8 -6" stroke="#a8b3c4" stroke-width="3" stroke-linecap="round"/>
+
+          <g>
+            <polygon points="1180,700 1200,640 1220,700" fill="url(#mp-crystal)" stroke="#1971c2" stroke-width="3"/>
+            <polygon points="1206,702 1228,656 1246,702" fill="url(#mp-crystal)" stroke="#1971c2" stroke-width="3" opacity="0.85"/>
+            <path d="M1200 652 L1192 694" stroke="#e7f5ff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+          </g>
+
+          <g>
+            <path d="M80 800 C80 750 76 720 72 690" stroke="#2f7a3f" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M72 706 Q44 698 34 674 Q58 674 72 688 Z" fill="#55b06a"/>
+            <path d="M72 722 Q100 714 112 690 Q88 690 72 704 Z" fill="#55b06a"/>
+            <path d="M72 742 Q48 734 38 712 Q60 712 72 726 Z" fill="#6cc27a"/>
+            <path d="M160 790 C160 748 158 722 155 698" stroke="#2f7a3f" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M155 712 Q130 704 122 684 Q142 684 155 696 Z" fill="#55b06a"/>
+            <path d="M155 728 Q180 720 190 698 Q168 700 155 712 Z" fill="#6cc27a"/>
+          </g>
+          <g>
+            <path d="M1080 780 C1080 740 1078 716 1075 694" stroke="#2f7a3f" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M1075 708 Q1050 700 1042 680 Q1062 680 1075 692 Z" fill="#55b06a"/>
+            <path d="M1075 724 Q1100 716 1110 694 Q1088 696 1075 708 Z" fill="#6cc27a"/>
+            <path d="M1140 786 C1140 752 1138 730 1136 712" stroke="#2f7a3f" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M1136 724 Q1116 716 1110 700 Q1126 700 1136 710 Z" fill="#55b06a"/>
+          </g>
+
+          <ellipse cx="660" cy="846" rx="26" ry="11" fill="#8d99ae" opacity="0.7"/>
+          <ellipse cx="1290" cy="858" rx="18" ry="8" fill="#8d99ae" opacity="0.6"/>
+          <path d="M240 856 q4 -12 8 0 M420 868 q4 -12 8 0 M900 864 q4 -12 8 0 M1540 852 q4 -12 8 0" stroke="#2f7a3f" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="244" cy="842" r="5" fill="#ff8787"/><circle cx="424" cy="854" r="5" fill="#ffd43b"/>
+          <circle cx="904" cy="850" r="5" fill="#e599f7"/><circle cx="1544" cy="838" r="5" fill="#ffd43b"/>
+        </svg>
+        <div id="map-entities"></div>
+        <div id="map-loot" aria-hidden="true"></div>
+      </div>
     </div>
     <footer class="map-tray">
       <div class="tray-label">🧬 巨兽栏（点击放养到大陆）</div>

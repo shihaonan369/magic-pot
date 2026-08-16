@@ -140,10 +140,10 @@ button {
   overflow-y: auto;
 }
 
-.slots { display: flex; gap: 18px; margin-bottom: 4px; }
+.slots { display: flex; gap: 14px; margin-bottom: 2px; }
 .slot {
-  width: 62px;
-  height: 62px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: 2px dashed rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.05);
@@ -157,18 +157,18 @@ button {
   box-shadow: 0 0 16px rgba(255, 212, 59, 0.2), inset 0 0 12px rgba(255, 212, 59, 0.08);
   animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.slot .mat-icon { width: 44px; height: 44px; }
+.slot .mat-icon { width: 38px; height: 38px; }
 .slot .slot-remove {
   position: absolute;
-  top: -5px;
-  right: -5px;
-  width: 20px;
-  height: 20px;
+  top: -4px;
+  right: -4px;
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  line-height: 17px;
   border-radius: 50%;
   background: #e03131;
   color: #fff;
-  font-size: 12px;
-  line-height: 20px;
   text-align: center;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
@@ -179,7 +179,7 @@ button {
   75% { transform: translateX(6px); }
 }
 
-.pot-wrap { position: relative; width: 100%; max-width: 430px; }
+.pot-wrap { position: relative; width: 100%; max-width: 350px; }
 #pot-svg { width: 100%; display: block; }
 .pot-front {
   position: absolute;
@@ -244,7 +244,7 @@ button {
   100% { opacity: 0; }
 }
 
-.controls { display: flex; gap: 14px; margin-top: 6px; align-items: center; }
+.controls { display: flex; gap: 12px; margin-top: 2px; align-items: center; }
 .stir-hint {
   flex: 1;
   text-align: center;
@@ -312,16 +312,16 @@ button {
 }
 
 .partner {
-  margin-top: 18px;
+  margin-top: 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border-radius: 14px;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--card-border);
 }
-.partner .partner-art { width: 56px; height: 56px; animation: floaty 3s ease-in-out infinite; }
+.partner .partner-art { width: 42px; height: 42px; animation: floaty 3s ease-in-out infinite; }
 .partner .partner-name { font-size: 14px; color: var(--text-dim); }
 .partner .partner-name b { color: var(--text); font-size: 15px; }
 @keyframes floaty {
@@ -619,12 +619,22 @@ button {
   border: 1px solid var(--card-border);
   min-height: 300px;
 }
+.map-area { cursor: grab; touch-action: none; }
+.map-area.panning { cursor: grabbing; }
+.map-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1200px;
+  height: 100%;
+  will-change: transform;
+}
 .map-terrain { position: absolute; inset: 0; width: 100%; height: 100%; }
 #map-entities { position: absolute; inset: 0; }
 
 .map-mon {
   position: absolute;
-  width: 84px;
+  width: 110px;
   transform: translate(-50%, -75%);
   cursor: grab;
   touch-action: none;
@@ -634,7 +644,7 @@ button {
 
 .chest {
   position: absolute;
-  width: 52px;
+  width: 64px;
   transform: translate(-50%, -70%);
   cursor: pointer;
   touch-action: none;
@@ -655,10 +665,13 @@ button {
   70% { transform: translate(-50%, -70%) scale(1.15); }
   100% { transform: translate(-50%, -70%) scale(1); opacity: 1; }
 }
-.chest.opening { animation: chestOpen 0.5s ease-out forwards; pointer-events: none; }
-@keyframes chestOpen {
-  40% { transform: translate(-50%, -70%) scale(1.25); }
-  100% { transform: translate(-50%, -70%) scale(0); opacity: 0; }
+.chest.opening { animation: chestPopUp 1.35s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; pointer-events: none; z-index: 6; }
+@keyframes chestPopUp {
+  0% { transform: translate(-50%, -70%) scale(1); }
+  22% { transform: translate(-50%, -74%) scale(1.6); }
+  30% { transform: translate(-50%, -74%) scale(1.5); }
+  80% { transform: translate(-50%, -74%) scale(1.5); opacity: 1; }
+  100% { transform: translate(-50%, -74%) scale(0); opacity: 0; }
 }
 
 .map-tray { margin-top: 10px; }
@@ -701,7 +714,6 @@ button {
   display: inline-block;
   margin-top: 2px;
 }
-.map-area.droppable 
 /* ---------- 手机游戏式页面框架 ---------- */
 #pages {
   flex: 1;
@@ -779,4 +791,64 @@ button {
   animation: none;
   transform: translate(-50%, -75%) scale(1.1);
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) brightness(1.1);
+}
+
+/* ---------- 宝箱开启动画 ---------- */
+.chest .chest-lid { transform-box: fill-box; transform-origin: 50% 100%; }
+.chest.shake { animation: chestShake 0.3s ease-in-out; }
+@keyframes chestShake {
+  0%, 100% { transform: translate(-50%, -70%) rotate(0deg); }
+  25% { transform: translate(-50%, -70%) rotate(-7deg); }
+  50% { transform: translate(-50%, -70%) rotate(0deg); }
+  75% { transform: translate(-50%, -70%) rotate(7deg); }
+}
+.chest.opening .chest-lid { animation: lidOpen 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+@keyframes lidOpen {
+  to { transform: translateY(-5px) rotate(-58deg); }
+}
+.chest-burst {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%) scale(0.2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 170, 0.95), rgba(255, 212, 59, 0.5) 45%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+.chest.opening .chest-burst { animation: burstFlash 0.7s ease-out forwards; }
+@keyframes burstFlash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+}
+#map-loot { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.loot-fly {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  animation: lootFly 1.3s cubic-bezier(0.22, 0.9, 0.36, 1) both;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.55));
+}
+.loot-fly svg { width: 34px; height: 34px; }
+.loot-fly .loot-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffe08a;
+  background: rgba(20, 10, 35, 0.78);
+  border: 1px solid rgba(252, 196, 25, 0.45);
+  padding: 0 8px;
+  border-radius: 99px;
+  line-height: 18px;
+}
+@keyframes lootFly {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  18% { transform: translate(calc(-50% + var(--dx, 0px) * 0.35), calc(-50% - 16px)) scale(1.08); opacity: 1; }
+  72% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - var(--fy, 50px))) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - var(--fy, 50px) - 30px)) scale(0.92); opacity: 0; }
 }

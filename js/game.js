@@ -12,7 +12,8 @@
     muted: false,
     inventory: {},
     placed: [],
-    chestCap: 3
+    chestCap: 3,
+    camera: null
   };
 
   function defaultInventory() {
@@ -43,6 +44,7 @@
         state.muted = !!d.muted;
         state.placed = Array.isArray(d.placed) ? d.placed : [];
         state.chestCap = d.chestCap || 3;
+        state.camera = d.camera && typeof d.camera.x === "number" ? d.camera : null;
         if (d.inventory) {
           MATERIALS.forEach(m => {
             if (typeof d.inventory[m.id] === "number") state.inventory[m.id] = d.inventory[m.id];
@@ -59,7 +61,8 @@
       muted: state.muted,
       inventory: state.inventory,
       placed: state.placed,
-      chestCap: state.chestCap
+      chestCap: state.chestCap,
+      camera: state.camera
     }));
   }
 
