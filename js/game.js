@@ -101,7 +101,7 @@
     if (state.busy) {
       text = "⏳ 炼金中……";
     } else if (!state.pot.length) {
-      text = "把材料拖进锅里吧";
+      text = "点击材料放入锅里吧";
     } else if (state.pot.length === 1) {
       text = "至少再放 1 种材料……";
     } else if (stir.full) {
@@ -151,62 +151,10 @@
       '</svg>';
   }
 
-  function overPot(x, y) {
-    const r = potWrap.getBoundingClientRect();
-    return x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12;
-  }
-
   function bindMatCard(card, mat) {
-    let ghost = null;
-    let moved = false;
-    let startX = 0, startY = 0;
-    let pid = null;
-
-    card.addEventListener("pointerdown", e => {
-      if (state.busy || pid !== null) return;
-      if ((state.inventory[mat.id] || 0) <= 0) {
-        toast("「" + mat.name + "」用完了！去史前大陆开宝箱补充吧");
-        return;
-      }
-      pid = e.pointerId;
-      moved = false;
-      startX = e.clientX;
-      startY = e.clientY;
-      try { card.setPointerCapture(pid); } catch (err) { /* ignore */ }
+    card.addEventListener("click", () => {
+      if (!state.busy) addMaterial(mat.id);
     });
-
-    card.addEventListener("pointermove", e => {
-      if (pid !== e.pointerId) return;
-      if (!moved) {
-        if (Math.hypot(e.clientX - startX, e.clientY - startY) < 8) return;
-        moved = true;
-        ghost = document.createElement("div");
-        ghost.className = "drag-ghost";
-        ghost.innerHTML = mat.svg;
-        document.body.appendChild(ghost);
-        document.body.classList.add("dragging");
-      }
-      ghost.style.left = e.clientX + "px";
-      ghost.style.top = e.clientY + "px";
-      potWrap.classList.toggle("droppable", overPot(e.clientX, e.clientY));
-    });
-
-    const end = e => {
-      if (pid !== e.pointerId) return;
-      const cancelled = e.type === "pointercancel";
-      if (!moved) {
-        if (!cancelled) addMaterial(mat.id);
-      } else {
-        if (!cancelled && e.clientX != null && overPot(e.clientX, e.clientY)) addMaterial(mat.id);
-        potWrap.classList.remove("droppable");
-        document.body.classList.remove("dragging");
-        if (ghost) ghost.remove();
-        ghost = null;
-      }
-      pid = null;
-    };
-    card.addEventListener("pointerup", end);
-    card.addEventListener("pointercancel", end);
   }
 
   function buildMaterialGrid() {

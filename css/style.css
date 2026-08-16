@@ -300,17 +300,9 @@ button {
 .drag-ghost svg { width: 100%; height: 100%; }
 body.dragging { user-select: none; -webkit-user-select: none; }
 
-.mat-card, .pot-wrap { touch-action: none; }
-.mat-card { cursor: grab; user-select: none; -webkit-user-select: none; }
-.mat-card:active { cursor: grabbing; }
+.pot-wrap { touch-action: none; }
+.mat-card { cursor: pointer; user-select: none; -webkit-user-select: none; }
 
-#pot-svg, .pot-front { transition: transform 0.25s, filter 0.25s; }
-.pot-wrap.droppable #pot-svg, .pot-wrap.droppable .pot-front {
-  transform: scale(1.03);
-  filter: drop-shadow(0 0 22px rgba(105, 219, 124, 0.55));
-}
-
-.hand-stirring #pot-svg, .hand-stirring .pot-front { animation: potWobble 0.9s ease-in-out infinite; }
 @keyframes potWobble {
   0%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(1.2deg); }
